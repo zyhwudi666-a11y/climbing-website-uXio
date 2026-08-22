@@ -1,0 +1,1 @@
+.scroll-float{display:inline;perspective:600px}.scroll-float>span[aria-hidden="true"]{display:inline;white-space:normal}.scroll-float__char{display:inline-block;transform-origin:50% 100%;will-change:opacity,transform}@media (prefers-reduced-motion:reduce){.scroll-float__char{opacity:1!important;transform:none!important}}

@@ -1,0 +1,60 @@
+# 项目进度
+
+- 已确认使用 Node.js。
+- 已写入基础依赖、环境变量模板和接口测试。
+- 已实现 `GET /health` 和 `POST /api/image`，模型固定为 `gpt-image-2`。
+- 已安装依赖，3 个测试通过；无密钥时服务仍可启动并通过健康检查。
+- 已接入 React + Vite 首页，包含路线筛选、响应式排版和灵感图生成表单；Express 已配置静态托管 `web/dist`。
+- 前端依赖已完成安装，`npm run build` 已通过；Vite 默认配置加载器在当前 Windows 沙盒路径下报权限错误，已改用 `--configLoader runner`。
+- `npm test` 当前 3 个测试通过；开发服务器已验证 `http://localhost:5173/` 返回 200，API 健康检查返回 `{"ok":true}`。
+- 已在本地 `.env` 配置 API Key，并确认 `.env` 被 Git 忽略；真实模型权限验证因当前环境外网连接受限而未完成。
+- 已配置 Axion 中转地址；Node 和 Python 客户端均验证读取 `https://api.axionai.cc/v1`，项目测试 3 项通过。
+- 已按 React Bits AccordionGallery API 集成五图手风琴，支持 `defaultIndex`、`expandRatio` 和 `trigger` 配置；官方 `npx shadcn` 因 registry 网络 EACCES 未能下载，当前组件为同 API 的本地 JS/CSS 实现。
+- AccordionGallery 集成后 `npm run build` 和 `npm test` 均通过。
+- Hero 主标题已替换为本地 `MaskedTitle` 遮罩揭示动画，使用 CSS clip-path 和 translateY，尊重 `prefers-reduced-motion`；当前测试 6 项通过。
+- Hero 已切换为 React Bits 官方 registry 的 `MaskedHeading` JS-CSS 实现，新增 `gsap` 依赖，使用山景图在标题字形内做 wipe/view 揭示和轻微视差。
+- 已修复 AccordionGallery 边界悬停抽搐：增加 90ms 悬停意图延迟，改用 `flex-grow` 单属性动画，并让 `expandRatio` 准确表示激活项宽度占比；新增 2 个比例回归测试，当前测试 5 项通过。
+- 已使用两张用户参考图调用 `gpt-image-2` 生成横版首页背景图，输出 `web/public/images/mountain-hero-gpt-image-2.png`（约 16:9，1672×941，右侧登山者、左侧留白、山谷云海，无文字水印）。
+- 已根据绿色舒适色调的新提示词生成第二版首页背景图 `web/public/images/mountain-hero-green-gpt-image-2.png`（约 16:9，1672×941，壮观山体、真实云海与自然光线）。
+- 已对绿色版背景图进行人物局部编辑，生成 `web/public/images/mountain-hero-green-jacket-trekking-pole-gpt-image-2.png`；仅替换右侧人物为穿冲锋衣、背包并手持登山杖的自然户外形象，保留原山体、云海、光线和左侧留白。
+- 已修复开发入口无法打开：Vite 开发依赖预构建在当前 Windows 沙盒路径下持续报权限错误，`npm run dev` 现改为先构建再用 Vite Preview 提供 `5173` 页面，并保留 `/api` 代理；浏览器渲染无错误，`npm test` 6 项通过。
+- 已将用户提供的山景图保存为 `web/public/images/mountain-hero-user.png`，应用为首页首屏全宽背景和 `MaskedHeading` 本地媒体；新增背景回归测试，当前 `npm test` 7 项通过，构建和浏览器首屏检查通过。
+- 根据用户补充的 motionsites.ai“静心”视觉参考，新增 hero 后的 `CinematicCalm` 全屏视频区：4 个动态背景交叉淡入、透明漂浮叠层、液态玻璃按钮、中心静心文案和场景切换；旧的 ScrollTransition 已移除。当前 `npm test` 12 项通过，构建与浏览器验证通过。
+- 根据 Anima 官网首图向下切换效果，将 `CinematicCalm` 改为约 `300vh` 的滚动轨道和 `sticky` 视口容器；滚动进度驱动 4 个视频的连续交叉淡入，滚动结束后再进入路线区。当前 `npm test` 9 项通过，构建和浏览器进度采样验证通过。
+- 首图新增独立 `145vh` 滚动轨道和 `100svh` sticky 视口；向下滚动时首图背景缓慢放大约 20%、向上位移，标题内容淡出，再无缝交给静心区。当前 `npm test` 10 项通过，构建通过。
+- 将首图滚动实现重做为 GSAP `ScrollTrigger` timeline：`pin`、`scrub: 1`、`anticipatePin` 和 `gsap.context` 清理统一控制放大、位移与淡出；浏览器已确认生成 `pin-spacer` 且滚动时缩放/透明度生效。
+- 首图新增局部 `SplashCursor` Canvas 流体光晕，接收用户给定的密度、阻尼、压力、curl、半径、力度和颜色参数；事件只绑定 hero 父容器，静心区和其他页面没有 Canvas。当前 `npm test` 11 项通过，构建和浏览器范围检查通过。
+- 将 SplashCursor 扩散半径收敛到约 20px 的指针级尺寸，并移除静心区中心“去走一条路线”按钮；当前浏览器确认 hero 有 1 个 Canvas、静心区没有 Canvas，CTA 已不存在。
+- 已通过官方 shadcn Registry 安装 React Bits `SplashCursor-JS-CSS` 到 `web/src/components/SplashCursor.jsx`；无额外依赖。保留官方 WebGL 流体实现，仅增加 Hero IntersectionObserver 作用域清理，配置指针级半径 `0.01`、力度 `1000`、白色且关闭彩虹模式。`npm test` 11/11、`npm run build` 和浏览器 Hero-only 检查通过。
+- 已修复鼠标移动后主图被黑色 Canvas 合成层压暗的问题：SplashCursor 外层增加 `mixBlendMode: 'screen'`，保留白色流体高光并让黑色底层不再遮盖山景。回归测试、构建和浏览器鼠标移动/滚动检查通过。
+- 已按浏览器标注将首屏顶部“路线 / 灵感 / 关于”三个导航项改为 `button-wrap` 动效按钮，保留原锚点链接，加入悬浮上浮、阴影和点阵纹理；新增导航按钮回归测试，当前 `npm test` 12/12 通过。
+- 按用户反馈将三个导航按钮放大一档：`11px` 字号、`12px 20px` 内边距；浏览器测得每项约 `64×37px`，构建和 12 项测试通过。
+- 已在 Hero 文案下新增目的地输入框与 `SpecularButton` 光泽按钮；提交后显示“已记录目的地：…”，不调用额外 API。新增 `SpecularButton.jsx/.css` 和 Hero 回归测试，浏览器确认按钮高光、输入和提交反馈正常，`npm test` 13/13 通过。
+- 按用户反馈将目的地表单移到首图水平中心（桌面端视口中心误差 7px，移动端恢复左右边距布局），并增强 SpecularButton 高光至 `tintOpacity 0.75`、`shineSize 22`、`shineFade 65`，增加边框反射；浏览器截图确认鼠标靠近时高光明显，测试和构建通过。
+- 已按四条页面标注更新“关于”和“灵感”文案，将灵感表单改为提交数据库未收录的风景/路线需求，按钮文案为“我需要”。新增 `POST /api/route-requests`、MySQL 存储模块、`route_requests` 建表脚本及前后端回归测试；`npm test` 16/16、`npm run build` 通过。
+- 已安装 `mysql2`，执行 `database/schema.sql` 与 `database/seed.sql`，MySQL 中现有 15 个山峰和 15 条路线；项目使用仅有 `climbing_website` 读写权限的应用账号。
+- 已修复路线查询失败：旧 Node 进程把新 API 路径回退成首页 HTML，且 `.env` 缺少数据库配置。替换旧进程并完成配置后，API 与浏览器均验证“泰山”可返回红门至玉皇顶路线。
+- Hero 查询结果已改为局部 3D 透视卡片，显示地点、路线、推荐指数、总距离、累计爬升和预计耗时；无结果时不渲染卡片，触屏或减少动态效果时自动关闭倾斜。浏览器已用“武功山”验证真实数据与鼠标 3D 变换。
+- 已创建 repo-local `canva` Codex 插件：manifest 位于 `plugins/canva/.codex-plugin/plugin.json`，通过 `plugins/canva/.mcp.json` 连接 Canva 官方远程 MCP `https://mcp.canva.com/mcp`；marketplace 位于 `.agents/plugins/marketplace.json`，官方插件验证通过。
+- 已将底部“我需要”按钮替换为与 Hero 一致的 SpecularButton 高光按钮；新增三张用户提供的静心过渡图片，并将 CalmExitTransition 收敛为三层居中拱门图，以不同 yPercent 速度形成录屏同款视差。npm test 29/29、npm run build 通过；浏览器截图验证受本地安全审核阻止，待用户刷新页面目视确认。
+- 已重新启动本地开发服务；`npm run dev` 同时提供 Express API `3000` 与 Vite Preview `5173`，首页、JS、CSS 和三张过渡图片均返回 HTTP 200。
+- 已按反馈将静心到路线过渡改为三列等宽等高满屏图片，移除拱门上下偏移和列间空缺；三张图统一使用 `object-fit: cover`，`npm test` 29/29、`npm run build` 通过。
+- 按用户反馈将静心介绍带的内容上移以减少大面积空白，并把冷绿山野渐变与轻微漂移动效延伸到路线区、灵感区和页脚；表单对比度同步调整，`npm test` 29/29、`npm run build` 通过。
+- 修复介绍带浅色背景因组件选择器优先级未被覆盖的问题，改为透明显示渐变舞台；新增 GSAP ScrollTrigger 页面进度变量，滚动时驱动全站渐变背景位置变化，文案间距收紧至 7vh，测试和构建通过。
+- 检查发现三张用户素材顶部自带手机状态栏；移动端仅对图片层放大至 124% 并上移 16% 裁剪顶部，保持三列填充，`npm test` 29/29、`npm run build` 通过。
+- 已新增本地 `ScrollFloat` GSAP/ScrollTrigger 组件并接入介绍文案，按用户给定的动画参数逐字滚动浮现；官方 Registry 当前因网络服务不可用未能获取，未新增第三方依赖，测试和构建通过。
+- 已替换静心过渡三张图为用户最新提供的 `14373ad...jpg`、`7301110...jpg`、`1c14aac...jpg`，改用真实 JPEG 路径并移除旧素材的移动端顶部裁剪；`npm test` 29/29、`npm run build` 通过。
+- 修复移动端 ScrollFloat 文案被压成逐字竖排的问题，为动画文本层和介绍段设置完整可用宽度与正常换行；保留官方示例参数，测试和构建通过。
+- 将 ScrollFloat 介绍文案恢复为过渡舞台水平、垂直居中，移动端同步居中；未修改三张图片布局或 GSAP 视差动画，测试和构建通过。
+- 修复 ScrollFloat 文案重复显示：移除额外的可见无障碍文本节点，改用根元素 `aria-label`，保留单一字符动画层；`npm test` 29/29、`npm run build` 通过。
+- 增强静心过渡区 ScrollFloat 文案可见性：字号提高、白色高对比文字、暖色强调和阴影增强，移动端同步放大；图片与滚动动效不变。
+- 按 taste 视觉规范将静心介绍文案提升到与路线标题同级，桌面 `46-82px`、移动端 `44-58px`，并收紧行高保持画面稳定。
+- 已将五图画廊从左到右替换为用户提供的新照片，最右侧第五张名称设置为“山西五台山”，第一张恢复为“江西武功山”；测试与构建通过。
+- 已在灵感区入口接入滚动变色背景：GSAP ScrollTrigger 从冷绿渐变插值到青灰色调，滚动到区域底部后延续至页脚；不复制 Anima 私有源码，使用项目内 GSAP 实现，首页返回 200，测试和构建通过。
+- 已在路线区“去走一条好路线”标题接入 `WarpText` JS/CSS 兼容组件，支持用户给定的 warp、pointer、ripple 参数和 GSAP 动画依赖；官方 Registry 当前因代理 503 未能获取，测试和构建通过。
+- 已选择 Railway 作为公开部署方案，新增 `railway.toml` 和 `DEPLOY_RAILWAY.md`，并让 `npm start` 自动先构建 Vite 前端再启动 Express；本机无 Railway CLI、登录态或 Git 远程仓库，尚未创建云端服务，测试和构建通过。
+- Railway 登录窗口在当前内置浏览器中无法稳定回显；已启动本地服务并通过 LocalTunnel 提供临时公网地址，首页与 `/health` 均返回 HTTP 200。该地址依赖本机进程，关闭隧道后失效。
+- Railway 正式部署已完成：GitHub 仓库 `zyhwudi666-a11y/climbing-website` 已公开，服务域名为 `https://climbing-website-production.up.railway.app`；Railway MySQL 已创建并导入 15 个山峰、15 条路线，线上 `/health` 与泰山路线查询均返回 HTTP 200。未配置 `OPENAI_API_KEY`，因此图片生成接口需用户在 Railway 私密变量中自行补充。
+- 已接入用户提供的 LX logo：去除黑色背景生成透明 PNG，页脚新增“龙心LX”、Gmail 图标和 `zyhwudi666@gmail.com` 邮件链接；`npm test` 29/29、`npm run build` 通过。
+- 已按 React Bits 官方 Registry 接入 `ShinyText` JS-CSS 源码，安装 `motion` 依赖；页脚“龙心LX”使用用户指定红色扫光参数，顶部“关于”导航改为跳转作者信息锚点。`npm test` 30/30、`npm run build` 通过，本地首页和 `/health` 返回 200。
+- 公网复查发现 Railway 仍返回旧构建（旧 JS 哈希、logo 请求回退 HTML），已确认问题在部署未触发而非页脚代码；准备通过新提交触发重建。

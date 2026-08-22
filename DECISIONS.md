@@ -1,0 +1,31 @@
+# 技术决策
+
+- 采用 Express 搭建最小 HTTP API，避免在网站尚未开始时引入完整前端框架。
+- 使用 OpenAI Images API 的 `gpt-image-2` 模型。
+- 生成结果先返回 base64 Data URL，不做文件存储和数据库持久化。
+- 前端采用 React + Vite，源码放在 `web/`，开发服务器通过 Vite 代理 `/api`，生产构建由 Express 托管。
+- Vite 脚本统一使用 `--configLoader runner`，规避当前 Windows 沙盒下 esbuild 配置预打包的路径权限错误。
+- AccordionGallery 先以本地等 API JS/CSS 组件落地，待 `reactbits.dev` registry 网络恢复后可用同一 shadcn 命令替换官方生成文件。
+- Hero 标题动画采用本地 CSS mask reveal，不新增动画依赖，保持首屏布局稳定并支持减少动态效果的系统偏好。
+- Hero 标题改用 React Bits 官方 `MaskedHeading-JS-CSS` registry 源码，依赖 `gsap`，以获得统一的 view/wipe、媒体填充和视差行为。
+- `npm run dev` 先执行生产构建，再用 Vite Preview 监听 `5173`；当前 Windows 沙盒下 Vite 开发依赖预构建无法解析 React CommonJS 相对模块，Preview 可稳定提供已验证的构建产物并保留 `/api` 代理。
+- 首页背景使用用户提供的本地山景图作为 `hero` 全宽背景，背景图采用 `cover` 和响应式右侧定位；保留其他页面区块的原有浅色背景，避免长页面文字可读性下降。
+- hero 后采用独立 `CinematicCalm` 全屏视频区复现 motionsites.ai“静心”的视觉语言：4 个视频交叉淡入、透明漂浮叠层、液态玻璃内容和场景切换；视频不可用时使用本地山景 poster，且支持 `prefers-reduced-motion`。
+- 参考 Anima 的首图滚动方式，`CinematicCalm` 使用长滚动轨道 + `position: sticky` 内层；组件通过 `requestAnimationFrame` 将滚动进度映射到相邻视频的透明度，避免滚动时生硬跳屏，并在减少动态效果时恢复单屏静态展示。
+- 首图采用独立 `hero-scroll` 轨道，背景图提取为可变换图层，用滚动进度做 `scale(1 → 1.2)` 与轻微上移；内容层同步淡出，首图保持 `100svh` 以保证与下一屏无缝交接。
+- 首图动画使用 GSAP ScrollTrigger 单一 scrub timeline，触发器直接绑定 hero section，避免手写 scroll listener 与 sticky 状态竞争；通过 `gsap.context` 和 `gsap.matchMedia` 做 React 清理与 reduced-motion 降级。
+- `SplashCursor` 使用局部 Canvas 而非全局 fixed 层；Canvas 只覆盖 hero，设置 `pointer-events: none`，事件监听挂在 hero 父容器，保证链接和滚动交互不被阻断。
+- SplashCursor 改用官方 React Bits Registry WebGL 源码，文件落在 `web/src/components/SplashCursor.jsx`；因官方组件默认是全屏固定层，增加 `containerRef` + `IntersectionObserver` 仅在 Hero 可见时挂载/清理，保持官方流体算法不变；`zIndex: 0` 置于 Hero 内容层下方。
+- WebGL Canvas 在部分浏览器合成时会以黑色底层压暗 Hero，因此视觉层使用 `mix-blend-mode: screen`；黑色保持中性，白色流体仍可见，同时不改变 Canvas 的事件穿透和 Hero-only 生命周期。
+- 顶部三个导航项使用包裹式 `button-wrap` 结构而不是改成普通按钮，保留语义化锚点和现有 hash 路由；阴影与点阵纹理由 CSS 实现，避免引入额外资源或依赖。
+- Hero 目的地输入采用本地受控表单，仅反馈已记录地点，不直接触发图片生成或路线搜索 API；`SpecularButton` 独立封装鼠标邻近高光和无障碍键盘焦点，避免与 SplashCursor 的全局 WebGL 事件耦合。
+- 目的地表单使用 Hero 内绝对定位居中，加入 GSAP 同步淡出；移动端通过媒体查询恢复流式底部布局，避免输入框与 Hero 文案重叠。SpecularButton 保留 `followMouse`，只增强高光面积、透明度和边框反射，不开启持续自动动画。
+- 灵感区的“数据库未收录路线”需求通过独立 `POST /api/route-requests` 持久化到 MySQL；请求只接收 `description`，服务端生成 `pending` 状态并返回 `id`，避免复用图片生成接口或在前端伪造成功反馈。
+- MySQL 连接按需创建并读取 `DB_HOST`、`DB_PORT`、`DB_USER`、`DB_PASSWORD`、`DB_NAME`，不在代码中保存凭据；数据库不可用时接口明确返回 HTTP 503。
+- 后端使用本地 `climbing_app` 账号连接 MySQL，只授予 `climbing_website.*` 的 `SELECT`、`INSERT` 权限；凭据仅保存在被 Git 忽略的 `.env`。
+- Canva 集成采用 repo-local Codex 插件和官方远程 MCP `https://mcp.canva.com/mcp`；插件只保存公开 endpoint，认证延迟到首次使用并由 Codex OAuth 管理，不在仓库保存 Canva 凭据。
+- 静心到路线过渡采用三张用户照片的居中拱门布局；通过独立覆盖样式文件保留旧 CSS 兼容性，并让 GSAP 只驱动三层 yPercent/scale 视差。
+- 静心到路线过渡改为三列满屏布局（每列 33.333333% 宽、100% 高），避免图片偏移造成空缺；保留 GSAP 视差和缩放动画。
+- 全站延续静心区的冷绿渐变，使用固定背景和低强度漂移层；后续区块透明承接，避免浅色断层，同时保留内容布局。
+- 全站滚动渐变使用现有 GSAP ScrollTrigger 的 `onUpdate` 写入 CSS 变量，CSS 仅更新背景位置，避免新增高频 React 状态和滚动监听。
+- Anima 参考效果采用行为复现而非抓取私有源码：灵感区使用独立 ScrollTrigger 驱动三个 CSS 颜色变量，背景渐变在滚动区间内平滑插值并在后续保持最终色调。

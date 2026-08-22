@@ -1,0 +1,47 @@
+.calm-exit__arch--one,
+.calm-exit__arch--two,
+.calm-exit__arch--three {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  height: 100%;
+  left: auto;
+  right: auto;
+  top: 0;
+  transform: none;
+  width: 33.333333%;
+}
+
+.calm-exit__arch--one {
+  left: 0;
+}
+
+.calm-exit__arch--two {
+  left: 33.333333%;
+}
+
+.calm-exit__arch--three {
+  left: 66.666666%;
+}
+
+.calm-exit__arch img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+@media (max-width: 700px) {
+  .calm-exit__arch--one,
+  .calm-exit__arch--two,
+  .calm-exit__arch--three {
+    height: 100%;
+    top: 0;
+    width: 33.333333%;
+  }
+
+  .calm-exit__arch--one { left: 0; }
+  .calm-exit__arch--two { left: 33.333333%; }
+  .calm-exit__arch--three { left: 66.666666%; }
+
+}

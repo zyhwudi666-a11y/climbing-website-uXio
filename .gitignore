@@ -1,0 +1,10 @@
+node_modules/
+.venv/
+.env
+dist/
+npm-debug.log*
+.npm-cache/
+.agents/
+.superpowers/
+plugins/
+npm-debug.log*

@@ -1,0 +1,13 @@
+.inspiration .specular-button {
+  align-self: flex-start;
+  background: var(--specular-base);
+  border: var(--specular-thickness) solid color-mix(in srgb, var(--specular-line), transparent 45%);
+  color: var(--specular-text);
+  cursor: pointer;
+  margin-top: 28px;
+  padding: 0 28px;
+}
+
+.inspiration .specular-button span {
+  margin-left: 0;
+}

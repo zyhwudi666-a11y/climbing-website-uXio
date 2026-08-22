@@ -1,0 +1,95 @@
+.destination-card-list {
+  scrollbar-color: rgba(255, 255, 255, .45) transparent;
+}
+
+.destination-card-stage {
+  padding: 4px 6px 12px;
+  perspective: 1000px;
+}
+
+.destination-card-shell,
+.destination-card-body,
+.destination-card-item {
+  transform-style: preserve-3d;
+}
+
+.destination-card-shell {
+  transition: transform .2s linear;
+  will-change: transform;
+}
+
+.destination-card-body {
+  background: rgba(16, 22, 19, .82);
+  border: 1px solid rgba(255, 255, 255, .38);
+  border-radius: 8px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .2);
+  overflow: hidden;
+  padding: 15px 16px 12px;
+}
+
+.destination-card-item {
+  transition: transform .2s linear;
+}
+
+.destination-card-kicker {
+  color: rgba(255, 255, 255, .58);
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: .14em;
+  margin-bottom: 8px;
+}
+
+.destination-card-fields {
+  margin: 0;
+}
+
+.destination-card-field {
+  border-top: 1px solid rgba(255, 255, 255, .13);
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 62px minmax(0, 1fr);
+  padding: 7px 0;
+}
+
+.destination-card-field dt {
+  color: rgba(255, 255, 255, .58);
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .06em;
+}
+
+.destination-card-field dd {
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.destination-card-rating {
+  color: #f0a48d;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: .08em;
+}
+
+@media (max-width: 700px) {
+  .destination-card-stage {
+    padding-inline: 2px;
+  }
+
+  .destination-card-body {
+    padding: 12px 13px 10px;
+  }
+
+  .destination-card-field {
+    grid-template-columns: 58px minmax(0, 1fr);
+    padding: 6px 0;
+  }
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .destination-card-shell,
+  .destination-card-item {
+    transform: none !important;
+    transition: none;
+  }
+}
